@@ -1,0 +1,35 @@
+record_type,quantity,estimate,lower,upper,unit,status,source_or_formula,assumptions
+source_input,temperature,25,,,degC,reported,Guzzo et al. 2025 experiment condition,
+source_input,nominal_RH_low,15,,,percent,reported,Guzzo et al. 2025 SI Table S6,
+source_input,nominal_RH_high,80,,,percent,reported,Guzzo et al. 2025 SI Table S6,
+source_input,target_pCO2,148,,,ppm,reported,Guzzo et al. 2025 SI Table S6 high-RH point,
+source_input,qCO2_low_at_123ppm,0.80457,0.80451,0.80463,mmol_per_g,reported,Guzzo et al. 2025 SI Table S6,
+source_input,qCO2_low_at_233ppm,0.8133,0.8132,0.8134,mmol_per_g,reported,Guzzo et al. 2025 SI Table S6,
+source_input,qCO2_high_at_148ppm,0.16314,0.16308,0.16320,mmol_per_g,reported,Guzzo et al. 2025 SI Table S6,
+source_input,carbonate_capacity,0.84,,,mmol_per_g,reported_inferred,Guzzo et al. 2025 main text; one half of IEC,Stoichiometric range assumption
+digitized_input,realized_RH_low,13.3,12.5,14.1,percent,digitized,Guzzo et al. 2025 Figure 14 red marker,Manual axis-calibrated digitization interval
+digitized_input,realized_RH_high,76.6,75.8,77.4,percent,digitized,Guzzo et al. 2025 Figure 14 red marker,Manual axis-calibrated digitization interval
+digitized_input,qH2O_low,3.31,3.01,3.61,mmol_per_g,digitized,Guzzo et al. 2025 Figure 14 red marker,Manual axis-calibrated digitization interval
+digitized_input,qH2O_high,15.92,15.57,16.27,mmol_per_g,digitized,Guzzo et al. 2025 Figure 14 red marker,Manual axis-calibrated digitization interval
+derived,lambda_nominal,1.6739764336,,,dimensionless,calculated,ln(80/15),Ideal vapor activity and nominal RH
+derived,lambda_digitized_central,1.7508330415,,,dimensionless,calculated,ln(76.6/13.3),Ideal vapor activity
+derived,lambda_digitized_interval,,1.6819234953,1.8232581363,dimensionless,calculated,"ln(RH_high/RH_low), endpoint interval propagation",Ideal vapor activity and rectangular digitization intervals
+derived,qCO2_low_at_148ppm_linear,0.8065540909,,,mmol_per_g,descriptive_only,Linear interpolation between 123 and 233 ppm,Not used in rejection inference
+derived,qCO2_low_at_148ppm_monotone_bracket,,0.80451,0.81340,mmol_per_g,calculated,Local monotonicity and reported endpoint uncertainties,Positive-pressure low-RH isotherm locally monotone
+derived,carbon_swing_at_148ppm,,0.64131,0.65032,mmol_per_g,calculated,qCO2_low minus qCO2_high,Local monotonicity bracket
+derived,carbon_working_fraction_central,0.7659691558,,,fraction,descriptive_only,Linear-interpolated swing divided by 0.84,Carbon range equals reported carbonate capacity
+derived,carbon_working_fraction_interval,,0.7634642857,0.7741904762,fraction,calculated,Monotone carbon-swing bracket divided by 0.84,Carbon range equals reported carbonate capacity
+sensitivity,alternative_carbon_range,1.68,,,mmol_per_g,sensitivity_only,Full reported exchange-charge concentration,Illustrative doubled-range state model; not asserted chemistry
+sensitivity,alternative_carbon_working_fraction_interval,,0.3817321429,0.3870952381,fraction,sensitivity_only,Monotone carbon-swing bracket divided by 1.68,Alternative carbon-range normalization
+sensitivity,alternative_min_water_span_nominal,0.9607917550,,,water_statistic_units,sensitivity_only,4 artanh(alternative_f_lower)/lambda_nominal,Alternative carbon-range normalization
+sensitivity,alternative_min_water_span_digitization_conservative,0.8821256428,,,water_statistic_units,sensitivity_only,4 artanh(alternative_f_lower)/lambda_digitized_upper,Alternative carbon-range normalization
+theorem_output,min_water_span_nominal,2.4001966204,,,water_statistic_units,conditional,4 artanh(f_lower)/lambda_nominal,Fixed-support pure water tilt and declared domain
+theorem_output,min_water_span_digitization_conservative,2.2036773063,,,water_statistic_units,conditional,4 artanh(f_lower)/lambda_digitized_upper,Fixed-support pure water tilt and declared domain
+theorem_output,min_integer_water_span,3,,,water_statistic_units,conditional,ceiling of conservative minimum span,Integer-valued W plus all theorem assumptions
+theorem_output,max_fraction_span_1_conservative,0.4266668096,,,fraction,conditional,tanh(lambda_digitized_upper/4),Fixed-support pure water tilt and R_W=1
+theorem_output,max_fraction_span_2_conservative,0.7219132369,,,fraction,conditional,tanh(2 lambda_digitized_upper/4),Fixed-support pure water tilt and R_W=2
+theorem_output,max_fraction_span_3_conservative,0.8781082799,,,fraction,conditional,tanh(3 lambda_digitized_upper/4),Fixed-support pure water tilt and R_W=3
+theorem_output,min_mean_water_displacement_nominal,1.8324643984,,,water_statistic_units,conditional,4 f_lower artanh(f_lower)/lambda_nominal,Unit carbon range on declared domain
+theorem_output,min_mean_water_displacement_digitization_conservative,1.6824289206,,,water_statistic_units,conditional,4 f_lower artanh(f_lower)/lambda_digitized_upper,Unit carbon range on declared domain
+derived,observed_water_loading_difference,12.61,11.96,13.26,mmol_per_g,digitized,Interval subtraction of Figure 14 reading intervals,Does not include experimental uncertainty
+derived,water_difference_per_carbon_capacity,15.0119047619,14.2380952381,15.7857142857,mol_per_mol_capacity,conditional,Observed water-difference interval divided by 0.84,Formal capacity-equivalent normalization; not a correlation domain or water footprint

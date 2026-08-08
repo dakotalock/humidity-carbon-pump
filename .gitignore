@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+paper/main.aux
+paper/main.blg
+paper/main.log
+paper/main.out
+paper/main.xdv
+paper/*.synctex.gz
+
+.DS_Store
+Thumbs.db

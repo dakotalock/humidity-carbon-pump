@@ -1,0 +1,51 @@
+# Humidity--carbon equilibrium limits
+
+This repository is a proof, computation, and source-audit package for the
+manuscript in `paper/`. It does **not** claim a new sorbent, a new moisture-swing
+process, or experimental validation.
+
+The main mathematical results are:
+
+- an exact binary-realizable region for total variation and normalized mean
+  hydration displacement under a fixed-support water-chemical-potential tilt;
+- the resulting range-normalized carbon endpoint-swing frontier;
+- an exact humidity--interaction product envelope for the classical four-state
+  carbon--water linkage cell; and
+- a source-grounded finite-state counterexample showing that an equilibrium
+  path does not identify a driven Markov current.
+
+The sharp divergence and Hilbert-metric inequalities used as boundaries are
+classical and are credited in the manuscript. Novelty is claimed only
+provisionally for the exact capped-span synthesis and carbon-sorption
+interpretation.
+
+## Run tests
+
+From this directory:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m py_compile src/*.py tests/*.py analysis/*.py
+```
+
+The audited environment uses Python 3.12, NumPy 1.26, and SciPy 1.16.
+
+## Regenerate numerical data
+
+```bash
+python3 analysis/make_paper_data.py
+cp results/feasible_region_curve.csv paper/data/
+cp results/interaction_product_curves.csv paper/data/
+cp results/kinetic_counterexample_curve.csv paper/data/
+```
+
+## Build the paper
+
+```bash
+cd paper
+tectonic --keep-intermediates --keep-logs main.tex
+```
+
+The exact binary is not required, but the audited build used Tectonic 0.16.9.
+See `paper/README.md` and `paper/PAPER_BUILD_AUDIT.md` for the frozen
+submission package and reproducibility record.

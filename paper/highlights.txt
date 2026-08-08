@@ -1,0 +1,5 @@
+- An exact feasible region links hydration displacement and total variation.
+- Every feasible point is attained by a two-state fixed-support model.
+- A four-state linkage cell obeys an exact humidity--interaction product law.
+- Identical equilibrium paths can yield zero or near-unit cycle currents.
+- Published co-sorption data are used only for conditional model exclusion.

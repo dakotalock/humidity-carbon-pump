@@ -1,0 +1,168 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Wang et~al.(2011)Wang, Lackner, and Wright]{Wang2011}
+Tao Wang, Klaus~S. Lackner, and Allen~B. Wright.
+\newblock Moisture swing sorbent for carbon dioxide capture from ambient air.
+\newblock \emph{Environmental Science \& Technology}, 45:\penalty0 6670--6675,
+  2011.
+\newblock \doi{10.1021/es201180v}.
+
+\bibitem[Wang et~al.(2013)Wang, Lackner, and Wright]{Wang2013}
+Tao Wang, Klaus~S. Lackner, and Allen~B. Wright.
+\newblock Moisture-swing sorption for carbon dioxide capture from ambient air:
+  a thermodynamic analysis.
+\newblock \emph{Physical Chemistry Chemical Physics}, 15:\penalty0 504--514,
+  2013.
+\newblock \doi{10.1039/C2CP43124F}.
+
+\bibitem[Yang et~al.(2018)Yang, Singh, and Schaefer]{Yang2018}
+Hao Yang, Manmilan Singh, and Jacob Schaefer.
+\newblock Humidity-swing mechanism for {CO2} capture from ambient air.
+\newblock \emph{Chemical Communications}, 54:\penalty0 4915--4918, 2018.
+\newblock \doi{10.1039/C8CC02109K}.
+
+\bibitem[Wade et~al.(2023)Wade, Lopez~Marques, Wang, Flory, and
+  Freeman]{Wade2023}
+Jennifer~L. Wade, Horacio Lopez~Marques, Winston Wang, Justin Flory, and
+  Benny~D. Freeman.
+\newblock Moisture-driven {CO2} pump for direct air capture.
+\newblock \emph{Journal of Membrane Science}, 685:\penalty0 121954, 2023.
+\newblock \doi{10.1016/j.memsci.2023.121954}.
+
+\bibitem[Wyman(1964)]{Wyman1964}
+Jeffries Wyman.
+\newblock Linked functions and reciprocal effects in hemoglobin: a second look.
+\newblock \emph{Advances in Protein Chemistry}, 19:\penalty0 223--286, 1964.
+\newblock \doi{10.1016/S0065-3233(08)60190-4}.
+
+\bibitem[Weber(1972)]{Weber1972}
+Gregorio Weber.
+\newblock Ligand binding and internal equilibria in proteins.
+\newblock \emph{Biochemistry}, 11\penalty0 (5):\penalty0 864--878, 1972.
+\newblock \doi{10.1021/bi00755a028}.
+
+\bibitem[Sigg(2013)]{Sigg2013}
+Daniel Sigg.
+\newblock A linkage analysis toolkit for studying allosteric networks in ion
+  channels.
+\newblock \emph{Journal of General Physiology}, 141\penalty0 (1):\penalty0
+  29--60, 2013.
+\newblock \doi{10.1085/jgp.201210859}.
+
+\bibitem[Birkhoff(1957)]{Birkhoff1957}
+Garrett Birkhoff.
+\newblock Extensions of {Jentzsch}'s theorem.
+\newblock \emph{Transactions of the American Mathematical Society}, 85\penalty0
+  (1):\penalty0 219--227, 1957.
+
+\bibitem[Gilardoni(2006)]{Gilardoni2006}
+Gustavo~L. Gilardoni.
+\newblock On the minimum {$f$}-divergence for given total variation.
+\newblock \emph{Comptes Rendus Math\'ematique}, 343\penalty0 (11--12):\penalty0
+  763--766, 2006.
+\newblock \doi{10.1016/j.crma.2006.10.027}.
+
+\bibitem[Gilardoni(2010)]{Gilardoni2010}
+Gustavo~L. Gilardoni.
+\newblock Corrigendum to the note ``on the minimum {$f$}-divergence for given
+  total variation''.
+\newblock \emph{Comptes Rendus Math\'ematique}, 348\penalty0 (5--6):\penalty0
+  299, 2010.
+\newblock \doi{10.1016/j.crma.2010.02.006}.
+
+\bibitem[Sason(2015)]{Sason2015}
+Igal Sason.
+\newblock Tight bounds for symmetric divergence measures and a refined bound
+  for lossless source coding.
+\newblock \emph{IEEE Transactions on Information Theory}, 61\penalty0
+  (2):\penalty0 701--707, 2015.
+\newblock \doi{10.1109/TIT.2014.2387065}.
+
+\bibitem[Binette(2019)]{Binette2019}
+Olivier Binette.
+\newblock A note on reverse {Pinsker} inequalities.
+\newblock \emph{IEEE Transactions on Information Theory}, 65\penalty0
+  (7):\penalty0 4094--4096, 2019.
+\newblock \doi{10.1109/TIT.2019.2896192}.
+
+\bibitem[Cohen and Fausti(2023)]{CohenFausti2023}
+Samuel~N. Cohen and Eliana Fausti.
+\newblock Hyperbolic contractivity and the {Hilbert} metric on probability
+  measures, 2023.
+
+\bibitem[Harremo{\"e}s and Vajda(2011)]{HarremoesVajda2011}
+Peter Harremo{\"e}s and Igor Vajda.
+\newblock On pairs of {$f$}-divergences and their joint range.
+\newblock \emph{IEEE Transactions on Information Theory}, 57\penalty0
+  (6):\penalty0 3230--3235, 2011.
+\newblock \doi{10.1109/TIT.2011.2137353}.
+
+\bibitem[Guntuboyina et~al.(2014)Guntuboyina, Saha, and
+  Schiebinger]{Guntuboyina2014}
+Adityanand Guntuboyina, Sujayam Saha, and Geoffrey Schiebinger.
+\newblock Sharp inequalities for {$f$}-divergences.
+\newblock \emph{IEEE Transactions on Information Theory}, 60\penalty0
+  (1):\penalty0 104--121, 2014.
+\newblock \doi{10.1109/TIT.2013.2288674}.
+
+\bibitem[Sason and Verd{\'u}(2016)]{SasonVerdu2016}
+Igal Sason and Sergio Verd{\'u}.
+\newblock {$f$}-divergence inequalities.
+\newblock \emph{IEEE Transactions on Information Theory}, 62\penalty0
+  (11):\penalty0 5973--6006, 2016.
+\newblock \doi{10.1109/TIT.2016.2603151}.
+
+\bibitem[Agrawal and Horel(2021)]{AgrawalHorel2021}
+Rohit Agrawal and Thibaut Horel.
+\newblock Optimal bounds between {$f$}-divergences and integral probability
+  metrics.
+\newblock \emph{Journal of Machine Learning Research}, 22\penalty0
+  (128):\penalty0 1--59, 2021.
+\newblock URL \url{https://www.jmlr.org/papers/v22/20-867.html}.
+
+\bibitem[Rahav et~al.(2008)Rahav, Horowitz, and Jarzynski]{Rahav2008}
+Saar Rahav, Jordan Horowitz, and Christopher Jarzynski.
+\newblock Directed flow in nonadiabatic stochastic pumps.
+\newblock \emph{Physical Review Letters}, 101:\penalty0 140602, 2008.
+\newblock \doi{10.1103/PhysRevLett.101.140602}.
+
+\bibitem[Chernyak and Sinitsyn(2008)]{Chernyak2008}
+Vladimir~Y. Chernyak and Nikolai~A. Sinitsyn.
+\newblock Pumping restriction theorem for stochastic networks.
+\newblock \emph{Physical Review Letters}, 101:\penalty0 160601, 2008.
+\newblock \doi{10.1103/PhysRevLett.101.160601}.
+
+\bibitem[Mandal and Jarzynski(2011)]{Mandal2011}
+Dibyendu Mandal and Christopher Jarzynski.
+\newblock A proof by graphical construction of the no-pumping theorem of
+  stochastic pumps.
+\newblock \emph{Journal of Statistical Mechanics: Theory and Experiment},
+  2011\penalty0 (10):\penalty0 P10006, 2011.
+\newblock \doi{10.1088/1742-5468/2011/10/P10006}.
+
+\bibitem[Maes et~al.(2010)Maes, Neto\v{c}n\'y, and Thomas]{Maes2010}
+Christian Maes, Karel Neto\v{c}n\'y, and Simi~R. Thomas.
+\newblock General no-go condition for stochastic pumping.
+\newblock \emph{The Journal of Chemical Physics}, 132:\penalty0 234116, 2010.
+\newblock \doi{10.1063/1.3446811}.
+
+\bibitem[Chernyak and Sinitsyn(2009)]{Chernyak2009}
+Vladimir~Y. Chernyak and Nikolai~A. Sinitsyn.
+\newblock Robust quantization of a molecular motor motion in a stochastic
+  environment.
+\newblock \emph{The Journal of Chemical Physics}, 131:\penalty0 181101, 2009.
+\newblock \doi{10.1063/1.3263821}.
+
+\bibitem[Guzzo et~al.(2025)Guzzo, Wade, and Schulze]{Guzzo2025}
+Serena Guzzo, Jennifer Wade, and Peter Schulze.
+\newblock Experimental investigation and modeling of {CO2}--water co-sorption
+  isotherms on a moisture-swing sorbent for {CO2} direct air capture.
+\newblock \emph{Chemical Engineering Journal}, 514:\penalty0 163024, 2025.
+\newblock \doi{10.1016/j.cej.2025.163024}.
+
+\end{thebibliography}

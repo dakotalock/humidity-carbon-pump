@@ -1,0 +1,24 @@
+Humidity-responsive carbon sorbents are often characterized through endpoint
+co-sorption data, whereas a working capture cycle also depends on kinetic
+gating. We separate these two questions in a finite-state framework. First,
+for equilibrium endpoints differing only by a water-chemical-potential tilt,
+we derive the exact feasible region of total variation and mean hydration
+displacement under a bounded water-state span. This yields a sharp
+range-normalized endpoint-swing frontier, explicit two-state extremizers, and
+conditional small-domain exclusion tests. The underlying sharp
+total-variation inequalities are classical; the contribution is their exact
+reachable-region and carbon-sorption diagnostic synthesis. Second, for the
+classical four-state carbon--water linkage cell, we optimize simultaneously
+over the baseline carbon and water biases and obtain an exact product law: the
+maximum humidity-induced carbon-swing magnitude equals a humidity factor times
+an interaction-free-energy factor, while its direction is fixed by the sign of
+the coupling. Finally, as a source-grounded scope boundary, we give a generic
+finite-state Markov construction establishing structural nonidentifiability:
+two instantaneously detailed-balanced Markov models can have the same complete
+time-indexed equilibrium path while one has zero integrated current and the
+other approaches one full circulation per period. Thus equilibrium endpoint
+data alone cannot certify a finite-time directed current, much less a
+productive carbon flux. A small set of openly accessible reported measurements
+is used only as a conditional model-rejection illustration; it is not
+presented as validation. No new material, process-water minimum, energy
+minimum, or practical capture device is claimed.

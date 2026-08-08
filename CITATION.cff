@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the manuscript and repository."
+title: "Equilibrium Reachability Diagnostics for Fixed-Support Humidity-Responsive Carbon Sorption"
+type: software
+authors:
+  - family-names: Lock
+    given-names: Dakota Rain
+version: 1.0.0
+date-released: 2026-08-08
+url: "https://github.com/dakotalock/humidity-carbon-pump"
+repository-code: "https://github.com/dakotalock/humidity-carbon-pump"
+abstract: >-
+  Exact finite-state equilibrium reachability diagnostics, a four-state
+  humidity--interaction product law, and a source-grounded kinetic
+  nonidentifiability construction for humidity-responsive carbon sorption.
+keywords:
+  - carbon dioxide capture
+  - humidity-responsive sorption
+  - finite-state thermodynamics
+  - total variation
+  - stochastic kinetics

@@ -1,0 +1,25 @@
+dry_water_activity,wet_water_activity,activity_ratio,target_carbon_working_fraction,minimum_mean_water_displacement_per_cell,minimum_water_state_span_per_cell,minimum_domain_sites_if_span_one_per_site,formal_kg_endpoint_water_change_per_kg_co2_range,scope
+0.1,0.9,9.0,0.25,0.1162433801794818,0.4649735207179272,1,0.047584204366780236,fixed-unit equilibrium state statistic; not process water use
+0.1,0.9,9.0,0.5,0.4999999999999999,0.9999999999999998,1,0.20467489973755662,fixed-unit equilibrium state statistic; not process water use
+0.1,0.9,9.0,0.75,1.3284328118710664,1.7712437491614221,2,0.543793705155582,fixed-unit equilibrium state statistic; not process water use
+0.1,0.9,9.0,0.8,1.6,2.0,2,0.6549596791601814,fixed-unit equilibrium state statistic; not process water use
+0.1,0.9,9.0,0.9,2.412129473321738,2.6801438592463755,3,0.9874047162122641,fixed-unit equilibrium state statistic; not process water use
+0.1,0.9,9.0,0.95,3.167981643499152,3.3347175194727914,4,1.2968126505072177,fixed-unit equilibrium state statistic; not process water use
+0.2,0.8,4.0,0.25,0.18424139854155155,0.7369655941662062,1,0.07541917954799857,fixed-unit equilibrium state statistic; not process water use
+0.2,0.8,4.0,0.5,0.792481250360578,1.584962500721156,2,0.32440204092288966,fixed-unit equilibrium state statistic; not process water use
+0.2,0.8,4.0,0.75,2.105516191543203,2.807354922057604,3,0.8618926307998143,fixed-unit equilibrium state statistic; not process water use
+0.2,0.8,4.0,0.8,2.5359400011538504,3.1699250014423126,4,1.0380865309532472,fixed-unit equilibrium state statistic; not process water use
+0.2,0.8,4.0,0.9,3.8231347620992278,4.247927513443586,5,1.564999448231654,fixed-unit equilibrium state statistic; not process water use
+0.2,0.8,4.0,0.95,5.021132107919135,5.285402218862247,6,2.055399421514751,fixed-unit equilibrium state statistic; not process water use
+0.3,0.7,2.3333333333333335,0.25,0.301443947664727,1.205775790658908,2,0.12339601952954254,fixed-unit equilibrium state statistic; not process water use
+0.3,0.7,2.3333333333333335,0.5,1.296606943119222,2.593213886238444,3,0.5307657921638932,fixed-unit equilibrium state statistic; not process water use
+0.3,0.7,2.3333333333333335,0.75,3.444910414678833,4.593213886238444,5,1.4101733874585098,fixed-unit equilibrium state statistic; not process water use
+0.3,0.7,2.3333333333333335,0.8,4.149142217981512,5.18642777247689,6,1.698450534924459,fixed-unit equilibrium state statistic; not process water use
+0.3,0.7,2.3333333333333335,0.9,6.255167645622957,6.950186272914396,7,2.560551621418974,fixed-unit equilibrium state statistic; not process water use
+0.3,0.7,2.3333333333333335,0.95,8.21525398927049,8.647635778179463,9,3.362912573145,fixed-unit equilibrium state statistic; not process water use
+0.4,0.8,2.0,0.25,0.3684827970831031,1.4739311883324124,2,0.15083835909599713,fixed-unit equilibrium state statistic; not process water use
+0.4,0.8,2.0,0.5,1.584962500721156,3.169925001442312,4,0.6488040818457793,fixed-unit equilibrium state statistic; not process water use
+0.4,0.8,2.0,0.75,4.211032383086406,5.614709844115208,6,1.7237852615996285,fixed-unit equilibrium state statistic; not process water use
+0.4,0.8,2.0,0.8,5.071880002307701,6.339850002884625,7,2.0761730619064944,fixed-unit equilibrium state statistic; not process water use
+0.4,0.8,2.0,0.9,7.6462695241984555,8.495855026887172,9,3.129998896463308,fixed-unit equilibrium state statistic; not process water use
+0.4,0.8,2.0,0.95,10.04226421583827,10.570804437724494,11,4.110798843029502,fixed-unit equilibrium state statistic; not process water use

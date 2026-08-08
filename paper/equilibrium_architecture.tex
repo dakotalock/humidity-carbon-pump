@@ -1,0 +1,191 @@
+\section{Architecture consequences of the span ceiling}\label{sec:hidden}
+
+The span ceiling becomes useful only after a switching domain is specified.
+The following factorized-domain consequence is a model-rejection statement,
+not a general proof of molecular cooperativity.
+
+\begin{theorem}[Factorized-domain ceiling]\label{thm:domains}
+Suppose
+$\Omega=\prod_{b=1}^{B}\Omega_b$, $q=\prod_bq_b$, and
+$W=\sum_bW_b$, $C=\sum_bC_b$. Put
+$R_{W,b}=\osc(W_b)$ and $R_{C,b}=\osc(C_b)>0$. Then
+\begin{equation}
+ \frac{|\Delta C|}{\sum_bR_{C,b}}
+ \le
+ \frac{\sum_bR_{C,b}\tanh(\lambda R_{W,b}/4)}
+      {\sum_bR_{C,b}}.                                    \label{eq:domainbound}
+\end{equation}
+If every independent domain has $R_{W,b}\le m$, the total fraction is at most
+$\tanh(\lambda m/4)$.
+\end{theorem}
+\begin{proof}
+The tilt factorizes, so the sharp span ceiling applies to each marginal.
+Cartesian support and additivity give
+$\osc(C)=\sum_bR_{C,b}$. The triangle inequality gives
+$|\Delta C|\le\sum_b|\Delta C_b|$, which proves
+\eqref{eq:domainbound}.
+\end{proof}
+
+If each site contributes water span at most $m_0$ and each independent domain
+contains at most $n_{\max}$ sites, a target $f$ requires
+\begin{equation}
+ n_{\max}\ge\frac{4\atanh f}{\lambda m_0}.                \label{eq:domainsize}
+\end{equation}
+Violating this bound rules out the full factorized small-domain pure-tilt
+model. Correlations, nonadditive observables, larger water coordinates,
+changing support, or additional humidity-dependent fields can all explain a
+violation.
+
+\section{Exact four-state humidity--interaction law}\label{sec:fourstate}
+
+The classical two-ligand linkage cell has four unnormalized state weights
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+carbon $C$ & water $W$ & weight\\
+\midrule
+0&0&$1$\\
+1&0&$x$\\
+0&1&$y$\\
+1&1&$\kappa xy$\\
+\bottomrule
+\end{tabular}
+\end{center}
+with $x,y,\kappa>0$. This architecture and thermodynamic linkage are prior
+art \citep{Wyman1964,Weber1972,Sigg2013,Wang2013}. In a strict one-carbon,
+one-water binding interpretation one may write $x=K_Ca_C$ and $y=K_Wa_W$;
+more generally they are effective standard-state biases of the declared four
+macrostates. Its partition function and carbon
+occupancy are
+\begin{equation}
+ Z=1+x+y+\kappa xy,
+ \qquad
+ \theta_C(x,y)=\frac{x(1+\kappa y)}{Z}.                   \label{eq:fourstate}
+\end{equation}
+When
+\begin{equation}
+ \kappa=e^{-\beta\Delta G_{\mathrm{int}}},\qquad
+ \Delta G_{\mathrm{int}}=G_{CW}+G_0-G_C-G_W,              \label{eq:Jinteraction}
+\end{equation}
+$\Delta G_{\mathrm{int}}$ is the effective standard-state interaction
+nonadditivity for the four declared
+macrostates, including represented entropy and degeneracy. It is not an
+activation barrier, an electronic interaction energy, or a microscopic pair
+energy independent of coarse-graining.
+
+Define $d(y)=\log[(1+\kappa y)/(1+y)]$. Then
+$\theta_C(x,y)=\{1+\exp[-(\log x+d(y))]\}^{-1}$.
+
+\begin{proposition}[Fixed water endpoints]\label{prop:fixedend}
+For fixed $y_0,y_1>0$,
+\begin{equation}
+ \max_{x>0}|\theta_C(x,y_1)-\theta_C(x,y_0)|
+ =\tanh\!\left(\frac{|d(y_1)-d(y_0)|}{4}\right).          \label{eq:fixedend}
+\end{equation}
+When the endpoint scores differ, the unique optimizer satisfies
+$\log x=-[d(y_0)+d(y_1)]/2$.
+\end{proposition}
+\begin{proof}
+Varying $\log x$ translates both logistic arguments equally. Their absolute
+difference is uniquely maximized when the arguments are opposite, giving
+\eqref{eq:fixedend}.
+\end{proof}
+
+Let water activity increase by $\rho>1$, so the water bias changes from $y$
+to $\rho y$.
+
+\begin{theorem}[Humidity--interaction product law]
+\label{thm:product-law}
+For every $\rho>1$ and $\kappa>0$,
+\begin{equation}
+ \max_{x>0,\,y>0}|\theta_C(x,\rho y)-\theta_C(x,y)|
+ =\tanh\!\left(\frac{\log\rho}{4}\right)
+  \tanh\!\left(\frac{|\log\kappa|}{4}\right).            \label{eq:productlaw}
+\end{equation}
+If $\kappa\ne1$, the unique optimizers are
+\begin{equation}
+ x_*=\kappa^{-1/2},\qquad y_*=(\kappa\rho)^{-1/2}.          \label{eq:productopt}
+\end{equation}
+If $\kappa=1$, the response is identically zero.
+\end{theorem}
+
+\begin{proof}
+At fixed water state,
+\begin{equation}
+ u_0=P(C=1\mid W=0)=\frac{x}{1+x},\qquad
+ u_1=P(C=1\mid W=1)=\frac{\kappa x}{1+\kappa x}.
+\end{equation}
+The marginal water odds are $s=y(1+\kappa x)/(1+x)$. Therefore
+\begin{equation}
+ \theta_C(x,\rho y)-\theta_C(x,y)
+ =(u_1-u_0)[L(\log s+\log\rho)-L(\log s)],                 \label{eq:channel-factor}
+\end{equation}
+where $L(t)=(1+e^{-t})^{-1}$. Variation of $y$ varies $s$ through all positive
+values. The second factor is uniquely maximized at $s=\rho^{-1/2}$ and has
+magnitude $\tanh(\log\rho/4)$. The first factor is
+\begin{equation}
+ |u_1-u_0|=\frac{x|\kappa-1|}{(1+x)(1+\kappa x)},
+\end{equation}
+whose unique maximum for $\kappa\ne1$ occurs at $x=\kappa^{-1/2}$ and equals
+$\tanh(|\log\kappa|/4)$. At this $x$, the condition
+$s=\rho^{-1/2}$ gives $y=(\kappa\rho)^{-1/2}$.
+\end{proof}
+
+The response direction is not sign-agnostic:
+\begin{equation}
+ \operatorname{sign}\!\left[\theta_C(x,\rho y)-\theta_C(x,y)\right]
+ =\operatorname{sign}(\kappa-1)
+ =-\operatorname{sign}(\Delta G_{\mathrm{int}}).          \label{eq:responsesign}
+\end{equation}
+Thus humidification-induced carbon release requires
+$\Delta G_{\mathrm{int}}>0$ (equivalently $\kappa<1$), whereas
+$\Delta G_{\mathrm{int}}<0$ gives humidity-enhanced uptake.
+
+The two factors are classical binary logistic or projective contractions
+\citep{Birkhoff1957}. The exact simultaneous carbon--humidity
+optimization and its use as a sorption-cell exclusion test are the narrower
+candidate contribution.
+
+\begin{corollary}[Interaction threshold and impossibility test]
+Put $h_\rho=\tanh(\log\rho/4)$. In the four-state cell, a target magnitude
+$0<f<h_\rho$ requires and, after joint tuning of both abstract baseline biases
+to
+\eqref{eq:productopt}, permits a magnitude of at least $f$ exactly when
+\begin{equation}
+ \beta|\Delta G_{\mathrm{int}}|\ge4\atanh(f/h_\rho).       \label{eq:Jtarget}
+\end{equation}
+No finite interaction gives $f\ge h_\rho$. For humidification-induced release
+the same threshold must be accompanied by $\Delta G_{\mathrm{int}}>0$.
+If the wet state differs by a fixed integer $m$ water molecules, with unchanged
+standard-state terms and no additional hydration states, replace $\rho$ by
+$\rho^m$.
+\end{corollary}
+
+At fixed temperature, an ideal 20--80\% relative-humidity swing has
+$\rho=4$. A one-water cell has infinite-interaction supremum $h_\rho=1/3$.
+A larger normalized swing rules out this cell but does not identify the
+missing states or mechanism.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ width=0.76\textwidth,height=0.48\textwidth,
+ xlabel={$\beta|\Delta G_{\mathrm{int}}|$},ylabel={maximum carbon swing fraction},
+ xmin=0,xmax=16,ymin=0,ymax=0.65,grid=major,
+ legend pos=south east]
+\addplot[blue,thick] table[x=beta_abs_interaction,y=maximum_fraction,col sep=comma,
+ restrict expr to domain={\thisrow{humidity_ratio}}{2:2}]{data/interaction_product_curves.csv};
+\addlegendentry{$\rho=2$}
+\addplot[red,thick] table[x=beta_abs_interaction,y=maximum_fraction,col sep=comma,
+ restrict expr to domain={\thisrow{humidity_ratio}}{4:4}]{data/interaction_product_curves.csv};
+\addlegendentry{$\rho=4$}
+\addplot[black,thick,dashed] table[x=beta_abs_interaction,y=maximum_fraction,col sep=comma,
+ restrict expr to domain={\thisrow{humidity_ratio}}{9:9}]{data/interaction_product_curves.csv};
+\addlegendentry{$\rho=9$}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact four-state envelope. Increasing interaction cannot exceed the
+humidity factor $\tanh(\log\rho/4)$.}
+\label{fig:interaction}
+\end{figure}

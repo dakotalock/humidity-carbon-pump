@@ -1,0 +1,798 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage[numbers,sort&compress]{natbib}
+\pgfplotsset{compat=1.18}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\R}{\mathbb R}
+
+\title{Equilibrium Reachability Diagnostics for Fixed-Support\\
+Humidity-Responsive Carbon Sorption}
+\author{Dakota Rain Lock\\Independent Researcher, Denver, Colorado, USA\\
+\texttt{dakota.lock@westernalum.org}}
+\date{August 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Humidity-responsive carbon sorbents are often characterized through endpoint
+co-sorption data, whereas a working capture cycle also depends on kinetic
+gating.  We separate these two questions in a finite-state framework.  First,
+for equilibrium endpoints differing only by a water-chemical-potential tilt,
+we derive the exact feasible region of total variation and mean hydration
+displacement under a bounded water-state span.  This yields a sharp
+range-normalized endpoint-swing frontier, explicit two-state extremizers, and
+conditional small-domain exclusion tests.  The underlying sharp
+total-variation inequalities are classical; the contribution is their exact
+reachable-region and carbon-sorption diagnostic synthesis.  Second, for the classical
+four-state carbon--water linkage cell, we optimize simultaneously over the
+baseline carbon and water biases and obtain an exact product law: the maximum
+humidity-induced carbon-swing magnitude equals a humidity factor times an
+interaction-free-energy factor, while its direction is fixed by the sign of
+the coupling.  Finally, as a source-grounded scope boundary, we give a generic
+finite-state Markov construction establishing structural nonidentifiability:
+two instantaneously detailed-balanced Markov models can have the same complete
+time-indexed equilibrium path while one has zero integrated current and the
+other approaches one full circulation per period.  Thus equilibrium endpoint
+data alone cannot certify a finite-time directed current, much less a
+productive carbon flux.  A small set of openly accessible reported
+measurements is used only as a conditional
+model-rejection illustration; it is not presented as validation.  No new
+material, process-water minimum, energy minimum, or practical capture device
+is claimed.
+\end{abstract}
+
+\noindent\textbf{Keywords:} humidity-responsive sorption; carbon dioxide;
+finite-state thermodynamics; total variation; stochastic kinetics; model
+identifiability
+
+\section{Introduction}
+
+Moisture-swing carbon dioxide capture is established experimentally and
+thermodynamically.  Dry anion-exchange sorbents can bind carbon dioxide and
+release it when hydrated \citep{Wang2011,Wang2013,Yang2018}.  Continuous
+carbon transport powered by a maintained water-chemical-potential gradient is
+also prior art \citep{Wade2023}.  The question addressed here is therefore not
+whether humidity can affect carbon capture.  It is narrower:
+\begin{quote}
+What can equilibrium endpoint data prove about the state architecture and
+finite-time pumpability of a humidity-responsive sorbent?
+\end{quote}
+
+Two distinctions are essential.  First, a mean hydration change and a bounded
+hydration-state span are different constraints.  The former is an endpoint
+expectation difference; the latter is a property of a declared finite-state
+model.  Second, an equilibrium response is not a directed cycle current.
+Equilibrium data determine well depths but, without further information, do
+not determine transition barriers or reservoir-contact gating.
+
+The paper gives two exact model-specific syntheses and one source-grounded
+kinetic boundary statement within explicitly restricted classes.
+\begin{enumerate}
+\item For a fixed-support exponential water tilt, Theorem~\ref{thm:region}
+gives the exact feasible region of total variation and normalized hydration
+displacement under an allowed hydration span.  Every feasible point is
+realized by two states.  Theorem~\ref{thm:pareto} converts this into the exact
+carbon--hydration Pareto frontier.
+\item Theorem~\ref{thm:product-law} gives an exact simultaneous optimization
+for the four-state carbon--water linkage cell.  Its two hyperbolic-tangent
+factors and the four-state linkage architecture have classical antecedents
+\citep{Wyman1964,Weber1972,Sigg2013,Birkhoff1957}; the
+carbon--humidity product formula and inverse design interpretation are offered
+only as a provisionally new specialization.
+\item Theorem~\ref{thm:nonidentifiability} gives a generic finite-state
+illustration of established stochastic-pump nonidentifiability.  Two
+sequences of instantaneously reversible three-state pumps have identical
+equilibrium paths but currents zero and approaching one.  The generic
+barrier-gating principle and near-integer pump
+phenomenon are prior art; their role here is to delimit what the equilibrium
+theorems can establish.
+\end{enumerate}
+
+Several underlying inequalities and no-pumping statements are classical.
+Sharp divergence--variation results are due to Gilardoni, Sason, Binette, and
+Cohen--Fausti \citep{Gilardoni2006,Gilardoni2010,Sason2015,Binette2019,CohenFausti2023}.
+Joint-range and binary-reduction precedents include Harremo\"es--Vajda,
+Guntuboyina--Saha--Schiebinger, and the divergence--integral-probability-metric
+framework of Agrawal--Horel
+\citep{HarremoesVajda2011,Guntuboyina2014,SasonVerdu2016,AgrawalHorel2021}.
+The lower boundary below is therefore not a new divergence inequality.  No
+checked source states the complete capped-likelihood-span region together with
+the binary realization used here; because it is a short synthesis of these
+classical ingredients, priority is claimed only provisionally for that
+formulation and its carbon-sorption interpretation.
+Fixed-branching no-pumping theorems are due to Rahav--Horowitz--Jarzynski and
+subsequent authors \citep{Rahav2008,Chernyak2008,Mandal2011,Maes2010}.  We
+reprove the special forms needed below, identify those dependencies at the
+point of use, and make no priority claim for them.
+
+The scope is equilibrium and finite-state stochastic kinetics.  The results
+do not give absolute gravimetric capacity, process water consumption,
+regeneration work, cycle time, sorbent stability, atmospheric mass-transfer
+performance, or a new carbon-capture material.  State-space ranges are
+coarse-graining dependent.  Any material interpretation therefore requires a
+declared elementary switching domain.
+
+\section{Fixed-support water-tilt model}\label{sec:model}
+
+Let $\Omega$ be a finite state space.  Each state $i\in\Omega$ has a fixed
+water statistic $W_i\in\R$ and a fixed carbon payload $C_i\in\R$.  In a
+\emph{molecular-count model}, $W_i=N_{W,i}\in\mathbb Z_{\ge0}$ counts water
+molecules within a declared switching domain.  In a \emph{general-coordinate
+model}, $W_i$ is a real-valued effective hydration coordinate and its
+conjugate field need not support a molecule-count interpretation.  Fix
+temperature, carbon chemical potential, intrinsic state free energies,
+degeneracies, and the accessible support.  Absorb these fixed quantities into
+a full-support reference law $q_i>0$, $\sum_iq_i=1$.  Changing only the water
+chemical potential produces
+\begin{equation}
+ p_i=\frac{q_i e^{\lambda W_i}}{Z},
+ \qquad Z=\sum_j q_j e^{\lambda W_j},
+ \qquad \lambda=\beta\Delta\mu_W>0.                 \label{eq:tilt}
+\end{equation}
+In molecular units, $\beta=(k_BT)^{-1}$ and chemical potentials are per
+molecule.  In molar units, $\beta=(RT)^{-1}$.  The two conventions must not be
+mixed.  With a fixed fugacity standard state,
+$\lambda=\log(f_{W,1}/f_{W,0})$.  For equilibrated, effectively ideal water
+vapor at one temperature this becomes
+$\lambda\simeq\log(\mathrm{RH}_1/\mathrm{RH}_0)$.  A dynamic humidity set point
+alone does not prove that the sorbent has equilibrated at that chemical
+potential.
+
+Write
+\begin{align}
+ \Delta W&=\E_pW-\E_qW, & \Delta C&=\E_pC-\E_qC,\\
+ R_W&=\osc(W)=\max_iW_i-\min_iW_i,
+ &R_C&=\osc(C)>0,\\
+ v&=\TV(p,q)=\frac12\sum_i|p_i-q_i|,
+ &f&=\frac{|\Delta C|}{R_C}.
+                                                        \label{eq:quantities}
+\end{align}
+
+The assumptions in \eqref{eq:tilt} exclude humidity-induced support or
+morphology changes, humidity-dependent intrinsic state energies or
+degeneracies, changes of temperature or carbon chemical potential, and
+nonequilibrium hysteretic endpoints.  Those effects are not negligible in
+general; Section~\ref{sec:hidden} gives a diagnostic for their aggregate
+log-weight contribution.
+
+\begin{remark}[Coarse-graining]
+Neither $R_W$ nor $R_C$ is automatically an intensive material property.
+Combining $N$ independent sites into one macrostate scales both ranges with
+$N$.  Adding an almost inaccessible extreme-payload state changes $R_C$ while
+barely changing the observed mean.  Numerical use requires a physically fixed
+switching domain and a justified state support.
+\end{remark}
+
+\section{Classical metric bounds and an exact reachable region}
+
+Define the full Jeffreys divergence
+\begin{equation}
+ J(p,q)=\KL(p\Vert q)+\KL(q\Vert p).
+\end{equation}
+
+\begin{lemma}[Exponential-tilt identity]\label{lem:jeffreys}
+Under \eqref{eq:tilt},
+\begin{equation}
+ J(p,q)=\lambda\Delta W.                                  \label{eq:Jidentity}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\log(p_i/q_i)=\lambda W_i-\log Z$,
+\[
+J(p,q)=\sum_i(p_i-q_i)\log\frac{p_i}{q_i}
+=\lambda\sum_i(p_i-q_i)W_i,
+\]
+because $\sum_i(p_i-q_i)=0$.
+\end{proof}
+
+\begin{lemma}[Sharp classical bounds]\label{lem:classical}
+For mutually absolutely continuous probability laws,
+\begin{equation}
+ J(p,q)\ge 4v\atanh v.                                    \label{eq:JTV}
+\end{equation}
+If $L_i=p_i/q_i$ and
+$\log(\max_iL_i/\min_iL_i)\le H$, then
+\begin{equation}
+ v\le\tanh(H/4).                                          \label{eq:HTV}
+\end{equation}
+Both bounds are sharp.
+\end{lemma}
+\begin{proof}
+Equation~\eqref{eq:JTV} is the symmetric-divergence specialization of the
+sharp divergence--variation theory
+\citep{Gilardoni2006,Gilardoni2010,Sason2015,Guntuboyina2014}.
+For completeness, coarse-grain onto a set attaining total variation and its
+complement.  At fixed binary difference $v$, direct differentiation shows the
+Jeffreys divergence is minimized by the swapped pair
+$((1+v)/2,(1-v)/2)$ and $((1-v)/2,(1+v)/2)$, giving
+$4v\atanh v$.
+
+For \eqref{eq:HTV}, convexity of $|L-1|$ at fixed $\E_qL=1$ places the
+extremizer on the endpoint likelihood ratios.  Optimizing their placement
+subject to ratio $e^H$ gives reciprocal values $e^{-H/2}$ and $e^{H/2}$ and
+$v=\tanh(H/4)$.  This is the sharp likelihood-ratio chord bound of
+Binette and its Hilbert-projective formulation by Cohen--Fausti
+\citep{Binette2019,CohenFausti2023}.
+\end{proof}
+
+Bounded-observable duality gives
+\begin{equation}
+ f\le v.                                                    \label{eq:fTV}
+\end{equation}
+Combining \eqref{eq:Jidentity}--\eqref{eq:fTV} yields two different
+necessary inequalities:
+\begin{align}
+ \lambda\Delta W&\ge 4f\atanh f,                          \label{eq:meanbound}\\
+ f&\le\tanh(\lambda R_W/4).                                \label{eq:spanbound}
+\end{align}
+The first is a mean-displacement bound; the second is a state-span ceiling.
+Neither is a process-water bound.
+
+We now characterize the joint restriction exactly.  Fix an allowed span
+$R>0$, assume $\osc(W)\le R$, put $a=\lambda R$, and define
+$\delta=\Delta W/R$.
+
+\begin{theorem}[Exact hydration--variation reachable region]
+\label{thm:region}
+A pair $(v,\delta)$ is realized by a finite-state tilt \eqref{eq:tilt} with
+$\osc(W)\le R$ if and only if either $(v,\delta)=(0,0)$ or
+\begin{equation}
+ 0<v\le\tanh(a/4),\qquad
+ \frac{4v\atanh v}{a}\le\delta\le v.                    \label{eq:region}
+\end{equation}
+Every nonzero feasible pair is realized by two states with a real-valued water
+statistic.
+\end{theorem}
+
+\begin{proof}
+Necessity of the lower inequality follows from
+$a\delta=\lambda\Delta W=J(p,q)\ge4v\atanh v$.
+Since $(W-\min W)/R\in[0,1]$, bounded-observable duality gives
+$\delta\le v$.  Together these inequalities imply
+$4\atanh v\le a$, hence $v\le\tanh(a/4)$.
+
+For sufficiency, take a nonzero pair satisfying \eqref{eq:region} and set
+\begin{equation}
+ d=\frac{a\delta}{v}.
+\end{equation}
+Then $4\atanh v\le d\le a$.  Use two water states $0$ and $d/\lambda$.
+If the high-water reference probability is $t$, its probability increase is
+\begin{equation}
+ F_d(t)=\frac{e^dt}{1-t+e^dt}-t.
+\end{equation}
+This continuous function vanishes at $0$ and $1$ and has maximum
+$\tanh(d/4)$ at $t=(1+e^{d/2})^{-1}$.  Because
+$v\le\tanh(d/4)$, a $t\in(0,1)$ exists with $F_d(t)=v$.  For this model,
+$\Delta W=(d/\lambda)v=R\delta$.
+\end{proof}
+
+\begin{remark}[Integer occupancies]
+Theorem~\ref{thm:region} remains necessary when $W$ must be integer valued,
+but exact sufficiency may fail because $d/\lambda$ need not be an admissible
+integer gap.  The real-valued class is appropriate for effective hydration
+coordinates; literal molecule-count models require the discrete constraint in
+addition.
+\end{remark}
+
+Let $h(x)=4x\atanh x$ on $[0,1)$.  It is continuous and strictly increasing.
+
+\begin{theorem}[Exact carbon--hydration Pareto frontier]
+\label{thm:pareto}
+At fixed $a=\lambda R>0$ and prescribed
+$0\le\delta\le\tanh(a/4)$, the maximum normalized carbon swing over all
+models with $\osc(W)\le R$ is
+\begin{equation}
+ f_{\max}(\delta)=h^{-1}(a\delta).                          \label{eq:pareto}
+\end{equation}
+Equivalently, a target $f\le\tanh(a/4)$ requires and, in the abstract
+real-statistic class, permits a swing of at least $f$ exactly when
+\begin{equation}
+ \delta\ge\delta_{\min}(f)=\frac{4f\atanh f}{a}.           \label{eq:deltamin}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For every model, $f\le v$ and Theorem~\ref{thm:region} gives
+$h(v)\le a\delta$, so $h(f)\le a\delta$.  Conversely, put
+$f_*=h^{-1}(a\delta)$.  If $\delta=0$, take $p=q$, which gives
+$f_*=0$.  If $\delta>0$, put $d=4\atanh f_*\le a$.  The swapped binary
+construction on a water gap $d/\lambda$ has $v=f_*$, carbon payload at the
+two range endpoints, and $\delta=df_*/a=h(f_*)/a$.  Thus the maximum is
+attained; in particular every target not exceeding it is permitted in the
+stated ``at least'' sense.
+\end{proof}
+
+Figure~\ref{fig:region} shows the exact region at $a=4$.  The upper boundary
+is bounded-observable duality; the lower boundary is the sharp Jeffreys
+constraint.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ width=0.72\textwidth,height=0.48\textwidth,
+ xlabel={total variation $v$},ylabel={normalized hydration change $\delta$},
+ xmin=0,xmax=0.8,ymin=0,ymax=0.8,
+ legend pos=north west,grid=major]
+\addplot[blue,thick] table[x=variation,y=upper_displacement,col sep=comma]{data/feasible_region_curve.csv};
+\addlegendentry{$\delta=v$}
+\addplot[red,thick] table[x=variation,y=lower_displacement,col sep=comma]{data/feasible_region_curve.csv};
+\addlegendentry{$\delta=4v\atanh(v)/a$}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact reachable region from Theorem~\ref{thm:region} for
+$a=\lambda R=4$.  Every point between the two plotted boundaries has a
+two-state realization.}
+\label{fig:region}
+\end{figure}
+
+\input{equilibrium_architecture}
+
+\section{Equilibrium paths do not determine pumpability}
+\label{sec:kinetics}
+
+Equilibrium endpoint theory cannot answer whether a driven material produces a
+directed finite-time current.  We make that limitation exact.
+
+Consider a three-state ring with oriented edges
+$0\to1$, $1\to2$, and $2\to0$.  In each piecewise-constant phase, prescribe a
+full-support equilibrium law $\pi$ and symmetric positive conductances
+$g_{ij}=g_{ji}$.  Define rates
+\begin{equation}
+ k_{i\to j}=\frac{g_{ij}}{\pi_i}.                           \label{eq:rates}
+\end{equation}
+Then $\pi_i k_{i\to j}=\pi_jk_{j\to i}=g_{ij}$, so every frozen generator
+obeys detailed balance with exactly the declared law $\pi$.  We use column
+probability vectors and define the generator by
+$Q_{ji}=k_{i\to j}$ for $j\ne i$ and
+$Q_{ii}=-\sum_{j\ne i}k_{i\to j}$, so that $\dot p=Qp$.  Protocols are
+right-continuous at phase switches; the value at an isolated switch does not
+change the propagator or an integrated current.
+
+For a periodic protocol, let $\Phi_e$ be the integrated oriented edge current
+in its unique periodic state.  Periodic mass conservation places $\Phi$ in the
+cycle space; on a ring all three consistently oriented currents are equal.
+
+\begin{lemma}[Fixed-conductance no-pumping special case]
+\label{lem:nopump}
+If all symmetric conductances $g_{ij}$ remain fixed while the equilibrium law
+is varied periodically, then every integrated edge current is zero.
+\end{lemma}
+\begin{proof}
+This is a fixed-branching form of the classical no-pumping theorem
+\citep{Rahav2008,Mandal2011}.  For a direct proof, write
+$x_i=p_i/\pi_i$ and $X_i=\int_0^\tau x_i(t)\,dt$.  On an oriented edge
+$e=(i\to j)$,
+$\Phi_e=g_e(X_i-X_j)$.  Integrated probability conservation makes $\Phi$
+divergence free.  Multiply the vertex conservation equations by $X_i$ and
+sum over vertices to obtain
+\[
+0=\sum_e\Phi_e(X_i-X_j)=\sum_e\frac{\Phi_e^2}{g_e}.
+\]
+Thus every $\Phi_e=0$.  Fixed conductances mean a fixed branching matrix or
+fixed relative barriers up to a common clock factor; they need not represent
+literally fixed absolute Arrhenius barriers.
+\end{proof}
+
+\begin{theorem}[Structural kinetic nonidentifiability]
+\label{thm:nonidentifiability}
+There is a sequence of pairs of piecewise-constant, instantaneously
+detailed-balanced periodic Markov models on the three-state ring with
+identical full-support equilibrium law at every time such that
+\begin{enumerate}
+\item the fixed-conductance member of every pair has exactly zero integrated
+current on every edge; and
+\item the sequentially gated member has integrated current on each
+consistently oriented edge converging to one probability unit per period.
+\end{enumerate}
+Equivalently, for every $\eta>0$ there is one full-support equilibrium protocol
+compatible both with zero current and with current greater than $1-\eta$ on
+each oriented edge.
+\end{theorem}
+
+\begin{proof}
+Let $0<\delta<1/3$.  Use three unit-duration phases.  In phase $j$, set
+\begin{equation}
+ \pi^{(j)}_j=1-2\delta,\qquad
+ \pi^{(j)}_i=\delta\quad(i\ne j).                           \label{eq:piprotocol}
+\end{equation}
+In the gated model, give the edge entering state $j$ conductance one and the
+other two edges conductance $\varepsilon=\delta^3$.  The edge sequence is
+$2\to0$, $0\to1$, $1\to2$.  Rates are given by \eqref{eq:rates}, so all phases
+are irreducible and detailed balanced with \eqref{eq:piprotocol}.
+
+We prove uniform phase-map convergence rather than appeal to continuity at a
+singular generator.  In one phase write $Q_\delta=Q_\delta^{o}+E_\delta$,
+where $Q_\delta^o$ contains only the open edge.  In the induced column
+$\ell^1$ operator norm, $\|E_\delta\|_1\le4\delta^2$.  Both Markov semigroups are
+$\ell^1$ contractions, so Duhamel's formula gives
+\begin{equation}
+ \|e^{Q_\delta}-e^{Q_\delta^o}\|_1\le4\delta^2.            \label{eq:duhamel}
+\end{equation}
+The open pair has relaxation rate
+$\gamma_\delta=\delta^{-1}+(1-2\delta)^{-1}\ge\delta^{-1}$.
+Its exact two-state solution gives, for the limiting phase map $P_j$ below,
+\begin{equation}
+ \|e^{Q_\delta^o}-P_j\|_1
+ \le\frac{2\delta}{1-\delta}+2e^{-1/\delta}.               \label{eq:openbound}
+\end{equation}
+Thus the complete phase propagators converge uniformly to
+\begin{align}
+ P_0(x_0,x_1,x_2)&=(x_0+x_2,x_1,0),\\
+ P_1(x_0,x_1,x_2)&=(0,x_0+x_1,x_2),\\
+ P_2(x_0,x_1,x_2)&=(x_0,0,x_1+x_2).                       \label{eq:phasemaps}
+\end{align}
+Put
+$r_\delta=4\delta^2+2\delta/(1-\delta)+2e^{-1/\delta}$.
+Their composition maps every probability vector to $(0,0,1)$, and stochastic
+contraction gives
+\[
+\|A_{2,\delta}A_{1,\delta}A_{0,\delta}-P_2P_1P_0\|_1
+\le3r_\delta.
+\]
+Every finite-$\delta$ period propagator is positive and has a unique periodic
+launch state $x_\delta$.  Since $P_2P_1P_0$ is the constant map to
+$e_2=(0,0,1)$,
+$\|x_\delta-e_2\|_1\le3r_\delta\to0$.  The states at the following phase
+boundaries converge to $e_0$ and $e_1$.
+
+On a nominally closed edge,
+$|j_e(t)|\le2\delta^2$ because $g_e=\delta^3$ and every equilibrium weight is
+at least $\delta$.  Its integrated contribution therefore vanishes.  During
+phase zero, conservation at state zero gives
+\[
+p_0(1)-p_0(0)=\Phi_{2\to0}^{(0)}-\Phi_{0\to1}^{(0)}.
+\]
+The left side tends to one and the second term vanishes, hence
+$\Phi_{2\to0}^{(0)}\to1$.  The same argument yields unit transfer on
+$0\to1$ and $1\to2$ in the next two phases.  Contributions on those edges in
+the other phases vanish.  Therefore all three full-period oriented currents
+converge to one.
+
+For the paired model, retain the same $\pi^{(j)}$ and phase durations but keep
+all conductances fixed.  Lemma~\ref{lem:nopump} makes every integrated current
+exactly zero.
+\end{proof}
+
+The construction is a generic finite-state current counterexample, not a
+chemically embedded carbon pump: no edge has been assigned carbon
+stoichiometry or reservoir exchange.  A probability circulation is not by
+itself a capture, transfer, or release flux.  The generic principle is already
+explicit in stochastic-pump literature:
+Rahav et al. compare one well-depth protocol under fixed and varied barriers
+\citep{Rahav2008}. Near-integer stochastic pumping is also
+established \citep{Chernyak2009}. The theorem is included as a scope audit,
+not as a new stochastic-pump phenomenon. Even noiseless observation of the prescribed
+instantaneous equilibrium path $\pi(t)$ does not identify the actual driven
+occupation $p(t)$ or the conductances.  At least one
+time-resolved kinetic observable is required, such as directional
+relaxation rates, exchange-current ratios, state-resolved transition rates, or
+phase lag under a small periodic perturbation.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[
+ width=0.74\textwidth,height=0.47\textwidth,
+ xlabel={$\delta$},ylabel={integrated ring current},
+ x dir=reverse,xmin=0.009,xmax=0.32,ymin=-0.03,ymax=1.03,
+ grid=major,legend pos=south east]
+\addplot[red,thick,mark=*] table[x=delta,y=gated_current,col sep=comma]{data/kinetic_counterexample_curve.csv};
+\addlegendentry{sequentially gated}
+\addplot[blue,thick,mark=square*] table[x=delta,y=fixed_current,col sep=comma]{data/kinetic_counterexample_curve.csv};
+\addlegendentry{fixed conductance}
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Numerical evaluation of the constructive sequence in
+Theorem~\ref{thm:nonidentifiability}.  Both models have the same equilibrium
+path.  The plotted values illustrate the proof and do not replace it.}
+\label{fig:kinetics}
+\end{figure}
+
+\section{Conditional model-exclusion example from reported measurements}
+\label{sec:empirical}
+
+The theory is most useful as a falsification tool.  We illustrate this using
+openly accessible Fiban A1 co-sorption measurements of Guzzo, Wade, and Schulze
+\citep{Guzzo2025}.  This is not a validation exercise: the source reports
+protocol/order dependence, which challenges the single equilibrium branch
+assumed in \eqref{eq:tilt}.
+
+At $25\,^{\circ}\mathrm C$, SI carbon data bracket the low-humidity loading at
+$148$ ppm by measurements at $123$ and $233$ ppm, while the high-humidity
+loading is reported directly at $148$ ppm.  Forming a conservative interval
+from the reported loading-error bounds and assuming local monotonicity gives
+Table~\ref{tab:data}.
+
+\begin{table}[t]
+\centering
+\caption{Complete carbon inputs used in the conditional Fiban A1 calculation.
+Values are from the source's SI Table S6 \citep{Guzzo2025}; the printed
+uncertainties are its \texttt{errqCO2} entries, not a complete experimental
+uncertainty budget.}
+\label{tab:data}
+\begin{tabular}{llll}
+\toprule
+Condition & $p_{\mathrm{CO_2}}$ & loading & status\\
+ & ppm & mmol g$^{-1}$ & \\
+\midrule
+low humidity & 123 & $0.80457\pm0.00006$ & reported\\
+low humidity & 233 & $0.8133\pm0.0001$ & reported\\
+high humidity & 148 & $0.16314\pm0.00006$ & reported\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Assuming, in addition, that the low-humidity isotherm is monotone between the
+two bracketing pressures, the carbon-loading bracket is
+\begin{equation}
+0.80451\le q_L(148\,\mathrm{ppm})\le0.81340,\qquad
+0.16308\le q_H(148\,\mathrm{ppm})\le0.16320.
+\end{equation}
+The source reports ion-exchange capacity $1.68$ mmol charge g$^{-1}$ and uses
+the two-charge carbonate stoichiometry to infer an incremental carbon capacity
+of $0.84$ mmol CO$_2$ g$^{-1}$.  To map this bulk number to the finite-state
+theorem, assume equivalent two-charge domains of density $0.84$ mmol
+g$^{-1}$, define $C\in\{0,1\}$ as incremental gas-derived CO$_2$ occupancy per
+domain relative to the carbonate-preloaded reference, and assume that the bulk
+loading is domain density times a common mean occupancy.  Under this explicit
+and chemically strong normalization, $R_C=1$ per domain and
+\begin{equation}
+ 0.76346\le f\le0.77419.                                   \label{eq:fiban-f}
+\end{equation}
+Using the ideal-vapor, fixed-temperature approximation at the nominal
+15--80\% RH labels gives
+$\lambda\simeq\log(80/15)=1.673976$.  Combining the lower fraction in
+\eqref{eq:fiban-f} with the span inversion gives
+\begin{equation}
+ R_W\ge\frac{4\atanh(0.76346)}{1.673976}=2.40020.           \label{eq:fiban-span}
+\end{equation}
+Conditional also on the same domain's water coordinate being a literal
+integer molecule count, the conjunction of these assumptions would require
+span at least three.  This is an exclusion of spans one and two, not an
+identification of a three-water complex.
+
+As a separate digitization sensitivity scenario, the centers of the two red
+markers in the source's Fig.~14 were read after linear calibration to the
+printed $0$--$100\%$ RH and $0$--$25$ mmol H$_2$O g$^{-1}$ axes.  Marker width,
+axis-line thickness, and repeated calibration gave readings
+$13.3\pm0.8\%$, $3.31\pm0.30$ mmol g$^{-1}$ and
+$76.6\pm0.8\%$, $15.92\pm0.35$ mmol g$^{-1}$.  These are reading intervals,
+not experimental error bars, and come from a separate protocol.  Their RH
+interval gives $1.68192\le\lambda\le1.82326$ under the same ideal-vapor
+approximation; using the largest $\lambda$ weakens the conditional span bound
+only to $R_W\ge2.20368$.
+
+This conclusion is normalization sensitive.  If the declared carbon range is
+doubled to $1.68$ mmol g$^{-1}$, the same measured swing gives
+$0.38173\le f\le0.38710$ and the conservative water-span lower bound falls
+below one.  The calculation therefore rejects only the conjunction of
+equivalent two-charge domains, one incremental carbon-equivalent range per
+domain, a fixed-support equilibrium water tilt, and a domain water span no
+greater than two.  It does not identify which assumption fails and does not
+prove a three-water molecular complex or a correlation-domain size.
+
+The source's plotted 150 ppm co-sorption points give an approximate water
+loading difference $12.61$ mmol g$^{-1}$, with an audit digitization interval
+$11.96$--$13.26$.  This bulk mean has large slack relative to the theorem and
+does not identify a state-domain $\Delta W$.  It is not process water use.
+
+\section{What the theorems do and do not establish}
+
+The exact equilibrium reachable region separates three questions that are
+often conflated.
+\begin{enumerate}
+\item \emph{Endpoint displacement:} how far the two equilibrium probability
+laws move, measured by $v$.
+\item \emph{Hydration reorganization:} how much the mean water coordinate
+moves and how large a water-state span the declared domain makes available.
+\item \emph{Finite-time directionality:} whether barriers and contacts drive a
+nonzero current around a productive cycle.
+\end{enumerate}
+The first two are constrained by Theorems~\ref{thm:region} and
+\ref{thm:pareto}.  The third is not identified by them, as
+Theorem~\ref{thm:nonidentifiability} proves.
+
+Near the span ceiling, the equilibrium state architecture must approach, in
+the defect quantities of Appendix~\ref{app:defects}, a balanced, all-or-none
+switch: the likelihood ratio concentrates on its two
+endpoint values and the carbon payload aligns with the sign of the probability
+shift.  This is an equilibrium design principle, not proof that a material can
+switch rapidly, reversibly, or durably.  Strongly cooperative transitions may
+instead introduce hysteresis or slow kinetics.
+
+The four-state product law is still more restrictive.  It shows that a single
+binary hydration coordinate cannot be rescued by arbitrarily strong
+carbon--water coupling: its response is capped by the finite humidity interval.
+Conversely, a large hydration interval cannot compensate for zero coupling in
+that cell.  Real materials can evade the cell through multiple hydration
+states, correlated domains, support changes, speciation, morphology, or kinetic
+gating.
+
+The results do not bound absolute capacity because $R_C$ is an input.  They do
+not bound process water because $\Delta W$ is an equilibrium occupancy change.
+They do not bound energy because $\beta|\Delta G_{\mathrm{int}}|$ is an equilibrium interaction
+nonadditivity, not cycle work.  They do not prove that a sorbent will pump
+carbon uphill or deliver concentrated product gas.
+
+\section{Reproducibility}
+
+All numerical curves are evaluations of displayed formulas or the exact
+matrix-exponential construction in Section~\ref{sec:kinetics}.  The reference
+implementation uses Python, NumPy, and SciPy.  Unit tests check the analytic
+equalities, random finite-state instances, exact binary witnesses, defect
+identities, interaction signs, log-domain extreme parameters, periodic current
+conservation, and the asymptotic pump sequence.  The manuscript source includes
+the plotted CSV values.  No numerical curve is evidence for a theorem whose
+proof is absent.
+
+\section{Conclusion}
+
+For a fixed-support equilibrium humidity tilt, the joint constraints on total
+variation and hydration displacement form an exact two-state-realizable region.
+This produces sharp range-normalized carbon limits and model-rejection
+certificates.  In the minimal four-state linkage cell, the optimized carbon
+response factorizes exactly into a humidity term and an interaction term.
+Neither equilibrium result determines a driven current: identical complete
+equilibrium paths can support either zero current or an asymptotically full
+circulation when conductance gating differs.
+
+The practical implication is methodological.  Equilibrium co-sorption data
+should be paired with a defensible switching-domain normalization and at least
+one humidity-resolved kinetic observable.  Whether these diagnostics improve
+real carbon-capture materials is an experimental question left open.
+
+\section*{Data and code availability}
+
+No new experimental data were generated.  Every empirical number used in the
+conditional example is reproduced in Table~\ref{tab:data} or in the adjacent
+digitization paragraph and is attributed to the cited primary source.  The
+primary article displays a CC BY 4.0 license; no source figure is reproduced,
+and the numerical facts transcribed from its supplementary table remain
+explicitly attributed.  The
+reproducibility package accompanying the manuscript contains the Python source,
+25 unit tests, frozen CSV values used by the figures, and the complete LaTeX
+source.  The analytic figures are reconstructible from equations printed in
+the paper, and the complete kinetic numerical series is printed in the
+appendix.  The public reproducibility repository is
+\url{https://github.com/dakotalock/humidity-carbon-pump}.
+
+\section*{Author contributions}
+
+Dakota Rain Lock: conceptualization, methodology, investigation, software,
+validation, visualization, writing, project administration, and responsibility
+for the submitted work.
+
+\section*{Conflicts of interest and funding}
+
+There are no conflicts to declare.  The author received no external funding
+for this work.
+
+\section*{Acknowledgements and AI-use disclosure}
+
+This research program was conceived, directed, curated, and prepared by Dakota
+Rain Lock.  OpenAI ChatGPT and Codex were used extensively for mathematical
+derivation, proof development, literature auditing, computational
+implementation, drafting, and adversarial review.  Codex runs used the
+GPT-5.6-sol model family; exact model snapshots for every earlier ChatGPT web
+session were not retained.  The author reviewed the submitted manuscript,
+reran its reproducible calculations, checked its citations to the best of his
+ability, and accepts responsibility for its scientific content and the
+decision to submit it.  Independent specialist verification is invited.
+
+\appendix
+
+\section{Four-defect identity}\label{app:defects}
+
+This appendix quantifies the gap to the allowed-span ceiling.  Orient and
+normalize the carbon payload so that $0\le U\le1$ and
+$f=\E_pU-\E_qU\ge0$.  Let the declared water-span budget be $R$, the actual
+span be $R_*\le R$, and put $a=\lambda R$, $a_*=\lambda R_*$.  Let
+$L=p/q$, $m=\min L=e^{-b}$, and $M=\max L=e^{a_*-b}$, where
+$0\le b\le a_*$ when $a_*>0$.
+
+For $a_*>0$, define
+\begin{align}
+ S(a,a_*)&=\tanh(a/4)-\tanh(a_*/4),\\
+ B_{a_*}(b)&=\frac{2e^{a_*/2}[\cosh(b-a_*/2)-1]}{e^{a_*}-1},\\
+ G_{mM}(x)&=
+ \begin{cases}
+ \dfrac{(M-1)(x-m)}{M-m},&m\le x\le1,\\[5pt]
+ \dfrac{(1-m)(M-x)}{M-m},&1\le x\le M,
+ \end{cases}\\
+ P(U,L)&=\E_q[(L-1)_+(1-U)]+\E_q[(1-L)_+U].
+\end{align}
+Also set
+\begin{equation}
+ V_{a_*}(b)=\frac{(1-m)(M-1)}{M-m},
+\end{equation}
+the total variation of the unique law supported on likelihood-ratio endpoints
+$m,M$ whose $q$-mean likelihood is one.
+
+\begin{proposition}[Exact four-defect decomposition]
+\begin{equation}
+ \tanh(a/4)-f
+ =S(a,a_*)+B_{a_*}(b)+\E_qG_{mM}(L)+P(U,L).                \label{eq:defects}
+\end{equation}
+Every term is nonnegative.
+\end{proposition}
+\begin{proof}
+First split the allowed and actual ceilings:
+$\tanh(a/4)-f=S(a,a_*)+[\tanh(a_*/4)-f]$.
+The endpoint-chord proof of \eqref{eq:HTV} is exact and gives
+$V_{a_*}(b)-v=\E_qG_{mM}(L)$, where $V_{a_*}(b)$ is the endpoint-supported
+variation at those likelihood extrema.  Direct algebra gives
+$\tanh(a_*/4)-V_{a_*}(b)=B_{a_*}(b)$.  Finally,
+$v=\E_q(L-1)_+=\E_q(1-L)_+$ and direct subtraction gives
+$v-f=P(U,L)$.  Adding the four identities proves \eqref{eq:defects}.
+\end{proof}
+
+If $a_*=0$, then $p=q$, hence $v=f=0$.  The entire ceiling gap is the
+unused-span term $S(a,0)=\tanh(a/4)$; the quotient expressions defining
+$B_{a_*}$ and $G_{mM}$ are not used.  Thus the proposition covers precisely
+the positive-actual-span case, with the zero-span case handled separately.
+
+For positive actual span, equality in the span ceiling requires all four
+defects to vanish: the full
+declared span is used; the endpoint likelihood ratios are reciprocal; all
+positive-mass states lie in the two extreme hydration macrostates; and carbon
+payload is aligned with the sign of $p-q$.
+
+\section{Numerical values used in the figures}
+
+The plotted CSV files are generated by \texttt{analysis/make\_paper\_data.py}
+from the formulas in the text.  Table~\ref{tab:kinetic-values} reproduces the
+complete kinetic curve; the two smooth equilibrium figures use uniform grids
+of 241 points and are exactly reconstructible from their displayed formulas.
+
+\begin{longtable}{rrrrr}
+\caption{Complete numerical values for Figure~\ref{fig:kinetics}.}
+\label{tab:kinetic-values}\\
+\toprule
+$\delta$ & $\varepsilon=\delta^3$ & fixed current & gated current & edge spread\\
+\midrule
+\endfirsthead
+\toprule
+$\delta$ & $\varepsilon=\delta^3$ & fixed current & gated current & edge spread\\
+\midrule
+\endhead
+0.300&$2.7000\times10^{-2}$&$6.01\times10^{-17}$&0.095297&$3.33\times10^{-16}$\\
+0.200&$8.0000\times10^{-3}$&$8.10\times10^{-17}$&0.392758&$4.44\times10^{-16}$\\
+0.150&$3.3750\times10^{-3}$&$-1.36\times10^{-16}$&0.545604&$4.44\times10^{-16}$\\
+0.100&$1.0000\times10^{-3}$&$-1.23\times10^{-16}$&0.698286&$1.22\times10^{-15}$\\
+0.075&$4.2188\times10^{-4}$&$-3.82\times10^{-17}$&0.774163&$1.55\times10^{-15}$\\
+0.050&$1.2500\times10^{-4}$&$1.99\times10^{-16}$&0.849713&$3.33\times10^{-16}$\\
+0.035&$4.2875\times10^{-5}$&$-6.13\times10^{-17}$&0.894893&$1.44\times10^{-15}$\\
+0.025&$1.5625\times10^{-5}$&$-5.78\times10^{-18}$&0.924959&$7.77\times10^{-16}$\\
+0.015&$3.3750\times10^{-6}$&$2.93\times10^{-16}$&0.954991&$2.11\times10^{-15}$\\
+0.010&$1.0000\times10^{-6}$&$-4.65\times10^{-16}$&0.969997&$9.99\times10^{-16}$\\
+\bottomrule
+\end{longtable}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
