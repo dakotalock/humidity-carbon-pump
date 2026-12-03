@@ -1,0 +1,3 @@
+temperature_C,CO2_from_ppm,CO2_to_ppm,pure_water_RH_lo_percent,pure_water_RH_hi_percent,pure_water_slope_mmol_g_per_RH_percentage_point,RH_change_equivalent_to_apparent_wet_uptake_pp,RH_change_for_0p02_mmol_g_apparent_uptake_pp
+25,148,629,69,92,0.347391304,-0.844560576,0.057571965
+45,336,813,68,87,0.0836842105,2.64237421,0.238993711

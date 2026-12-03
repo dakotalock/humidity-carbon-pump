@@ -1,0 +1,5 @@
+temperature_C,RH_percent,H2O_loading_mmol_g,source_reported_error_mmol_g
+25,69,11.39,0.01
+25,92,19.38,0.02
+45,68,6.21,0.03
+45,87,7.80,0.04

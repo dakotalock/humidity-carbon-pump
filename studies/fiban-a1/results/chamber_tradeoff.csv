@@ -1,0 +1,3 @@
+temperature_C,target_pair_kPa,CO2_mg_g_sacrificed_by_raising_target,equilibrium_yield_retained_fraction,conditional_retention_lower_fraction,measured_wet_anchor_lo_ppm,measured_wet_anchor_hi_ppm,measured_wet_anchor_pressure_ratio,measured_extra_wet_CO2_loading_mmol_g,measured_extra_wet_CO2_loading_mg_g
+25,1 to 5,1.96775985,0.910921763,0.881329114,9175,57527,6.26997275,0.051,2.2444845
+45,1 to 5,1.5407556,0.897558489,0.830166955,9120,57364,6.28991228,0.044,1.936418

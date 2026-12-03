@@ -19,6 +19,12 @@ classical and are credited in the manuscript. Novelty is claimed only
 provisionally for the exact capped-span synthesis and carbon-sorption
 interpretation.
 
+## Fiban A1 carbon-capture study
+
+A companion study uses the published Fiban A1 measurements identified in the empirical audit to predict how chamber volume affects CO₂ recovery and to test whether humidity drift can explain an apparent water gain. It includes the source data, Python analysis, and a proposed bench experiment.
+
+[Research note, data, and reproduction instructions](studies/fiban-a1/)
+
 ## Run tests
 
 From this directory:
