@@ -35,6 +35,10 @@ A second study uses a published 30- versus 60-minute drying comparison to comput
 
 [Reproducible bounds and a falsifiable material comparison](studies/a500-working-capacity/) use the published uptake table without assuming an isotherm shape.
 
+## Wet-release measurement budget
+
+[Direct laboratory precedents and an A500-OH transfer calibration budget](studies/wet-release-metrology/) separate outlet release from wetting and gas-inventory artifacts.
+
 ## Run tests
 
 From this directory:

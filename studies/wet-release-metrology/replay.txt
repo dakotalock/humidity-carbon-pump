@@ -1,0 +1,6 @@
+standard 0 C: 0.107076 mmol/g per ppm; 0.05 budget = 0.4670 ppm
+standard 25 C: 0.098098 mmol/g per ppm; 0.05 budget = 0.5097 ppm
+10 mL hypothetical gas volume: 0.045875 mmol/g
+100 mL hypothetical gas volume: 0.458752 mmol/g
+0 ug balance plus 0.1 mmol/g water: 0.040935 mmol/g
+5 ug balance plus 0.1 mmol/g water: 0.063657 mmol/g
