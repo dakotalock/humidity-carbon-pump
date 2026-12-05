@@ -1,0 +1,11 @@
+Table 1 nominal conditions at 101.325 kPa:
+36 C, RH 25%: p_v=1.4867 kPa; W=9.261 g/kg dry; dewpoint=12.89 C
+39 C, RH 22%: p_v=1.5397 kPa; W=9.597 g/kg dry; dewpoint=13.42 C
+43 C, RH 17%: p_v=1.4704 kPa; W=9.158 g/kg dry; dewpoint=12.72 C
+Common pressure under display-rounding hypothesis: 1.4648 to 1.5535 kPa
+Same RH 25%, 36 to 43 C: +4.301 g/kg dry; dewpoint-matched warm RH=17.19%
+At a stipulated 30 C saturated outlet, this cuts kg/kg dry headroom by 23.97%
+95 kPa: cool/heat RH 23.65/16.26%; actual low-flow setpoints 29.58/30.25 m3/h
+101.325 kPa: cool/heat RH 25.22/17.34%; actual low-flow setpoints 27.73/28.36 m3/h
+105 kPa: cool/heat RH 26.14/17.97%; actual low-flow setpoints 26.76/27.37 m3/h
+At warm/high/60 test, flow-weighted 1 g/kg humidity error = 0.0635 kg water

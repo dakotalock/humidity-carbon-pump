@@ -1,5 +1,7 @@
 # Which moisture-swing drying cycle is better for carbon removal?
 
+**Experiment handoff:** [Crossed airflow, temperature and drying-time design](CONTROLLED-DRYING.md).
+
 **Source follow-up:** [Supplementary Table 4 reconciliation and nine-setting replay](SOURCE-RECONCILIATION.md). The main-text and supplementary nominal crossovers differ; the original calculations below are preserved.
 
 **Bounded question.** Can the 60-minute drying cycle that saved fan electricity in a published fluidized-bed moisture-swing DAC prototype still beat its 30-minute comparison after charging for heat and normalizing to CO₂ actually retained? The hypothesis that the fan ranking survives is falsifiable by a paired heat-and-product balance. The existing [Fiban A1 study](../fiban-a1/) predicts chamber enrichment from equilibrium; this study instead holds to a single reported prototype comparison, with no transfer of sorbent parameters.
