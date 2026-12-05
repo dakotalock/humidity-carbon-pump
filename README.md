@@ -25,6 +25,12 @@ A companion study uses the published Fiban A1 measurements identified in the emp
 
 [Research note, data, and reproduction instructions](studies/fiban-a1/)
 
+## Fluidized-bed prototype drying trade-off
+
+A second study uses a published 30- versus 60-minute drying comparison to compute when the fan-energy ranking reverses after charging for heat and normalizing to retained CO₂.
+
+[Technical note, inputs, sensitivity analysis and tests](studies/fluidized-drying/)
+
 ## Run tests
 
 From this directory:

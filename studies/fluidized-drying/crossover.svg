@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440">
+<rect width="760" height="440" fill="#fff"/>
+<g font-family="sans-serif" font-size="15" fill="#152f2a">
+<text x="80" y="28" font-size="21">Moisture-swing drying: long minus short</text>
+<text x="80" y="52">Equal downstream recovery; positive means short drying uses less</text>
+<rect x="97.08" y="65" width="17.35" height="289" fill="#d5e9df"/>
+<path d="M80 65V354H680 M80 326.0H680" fill="none" stroke="#708783"/>
+<path d="M80.0 338.0L680.0 58.0" stroke="#146553" stroke-width="3"/>
+<text x="80.00" y="377" text-anchor="middle">0</text>
+<text x="200.00" y="377" text-anchor="middle">0.2</text>
+<text x="320.00" y="377" text-anchor="middle">0.4</text>
+<text x="440.00" y="377" text-anchor="middle">0.6</text>
+<text x="560.00" y="377" text-anchor="middle">0.8</text>
+<text x="680.00" y="377" text-anchor="middle">1</text>
+<text x="67" y="331.00" text-anchor="end">0</text>
+<text x="67" y="251.00" text-anchor="end">2</text>
+<text x="67" y="171.00" text-anchor="end">4</text>
+<text x="67" y="91.00" text-anchor="end">6</text>
+<text x="28" y="241" transform="rotate(-90 28 241)">Equivalent kWh / kg released</text>
+<text x="380" y="409" text-anchor="middle">Heat weight per delivered kWh relative to fan electricity</text>
+<circle cx="105.71" cy="326.00" r="4" fill="#146553"/>
+<text x="350" y="335">0.043 crossover; shaded: printed rounding only</text>
+</g></svg>
