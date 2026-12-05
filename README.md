@@ -31,6 +31,10 @@ A second study uses a published 30- versus 60-minute drying comparison to comput
 
 [Technical note, inputs, sensitivity analysis and tests](studies/fluidized-drying/)
 
+## A500-OH working-capacity screen
+
+[Reproducible bounds and a falsifiable material comparison](studies/a500-working-capacity/) use the published uptake table without assuming an isotherm shape.
+
 ## Run tests
 
 From this directory:
